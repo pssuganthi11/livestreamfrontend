@@ -1,23 +1,16 @@
-import logo from './logo.svg';
-import './App.css';
+
+import React, { useState } from "react";
+import VideoPlayer from "./component/Vedioplayer";
+import OverlayControls from "./component/OverlayControl";
 
 function App() {
+  const [overlays, setOverlays] = useState([]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", padding: "20px" }}>
+      <h2>🎥 LiveStream App</h2>
+      <VideoPlayer overlays={overlays} />
+      <OverlayControls onOverlaysChange={setOverlays} />
     </div>
   );
 }
